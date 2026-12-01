@@ -26,6 +26,22 @@ body::before {
   z-index: 9999;
   pointer-events: none;
 }
+@media (display-mode: standalone) {
+  html {
+    overflow: hidden;
+    height: 100%;
+  }
+
+  body {
+    position: fixed;
+    top: env(safe-area-inset-top);
+    bottom: 0;
+    left: 0;
+    right: 0;
+    min-height: 0 !important;
+    overflow-y: auto;
+  }
+}
 
 :root{
 --blue:#153b65;
