@@ -5,62 +5,258 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#174b85">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="My Swift">
+<meta name="theme-color" content="#153b65">
+<link rel="apple-touch-icon" href="./icon.png">
 <title>My Swift</title>
 <style>
+:root{
+--blue:#153b65;
+--light:#edf3fa;
+--muted:#64748b;
+--bg:#f1f5f9;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5f9;color:#172b45;font-family:-apple-system,BlinkMacSystemFont,sans-serif;padding-bottom:100px}
-header{background:#174b85;color:white;padding:24px 20px}
-h1{margin:0;font-size:28px}
-h2{font-size:20px}
-small{color:#64748b}
+html{background:var(--blue)}
+body{
+margin:0;
+background:var(--bg);
+color:#172b45;
+font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+min-height:100dvh;
+padding-bottom:calc(95px + env(safe-area-inset-bottom));
+}
+header{
+background:var(--blue);
+color:white;
+padding:calc(20px + env(safe-area-inset-top)) 20px 22px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+background:#ffffff20;
+border-radius:16px;
+padding:12px;
+font-size:28px;
+}
+.version{margin-left:auto;font-size:12px;opacity:.7}
+h1{margin:0;font-size:26px}
+h2{font-size:19px;margin:0 0 16px}
+p{line-height:1.5}
+small{color:var(--muted);line-height:1.6}
 main{max-width:600px;margin:auto;padding:16px}
-.card{background:white;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 3px 12px #00000008}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:#edf4fc;padding:14px;border-radius:12px}
-.stat strong{display:block;font-size:23px;margin-top:8px}
-label{display:block;margin-top:14px;font-size:14px}
-input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;background:white}
-input[type=checkbox]{width:auto}
-button{border:0;border-radius:10px;padding:12px;background:#174b85;color:white;font-size:15px;cursor:pointer}
-.primary{width:100%;margin-top:18px}
+section{min-width:0}
+.card{
+background:white;
+border-radius:20px;
+padding:18px;
+margin-bottom:14px;
+box-shadow:0 3px 14px #153b6509;
+min-width:0;
+overflow:hidden;
+}
+.hero{background:var(--blue);color:white}
+.hero small{color:#d2e3f7}
+.hero h1{font-size:34px;margin:12px 0}
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+}
+.stat{
+background:var(--light);
+padding:14px;
+border-radius:14px;
+min-width:0;
+font-size:13px;
+}
+.stat strong{
+display:block;
+font-size:clamp(18px,5vw,24px);
+margin:8px 0 3px;
+overflow-wrap:anywhere;
+}
+label{
+display:block;
+margin-top:14px;
+font-size:14px;
+font-weight:500;
+}
+input,select{
+display:block;
+width:100%;
+max-width:100%;
+min-width:0;
+padding:12px;
+margin-top:7px;
+border:1px solid #cbd5e1;
+border-radius:12px;
+font-size:16px;
+background:white;
+color:#172b45;
+min-height:46px;
+}
+input[type=date],
+input[type=month],
+input[type=datetime-local]{
+appearance:none;
+-webkit-appearance:none;
+}
+input::-webkit-date-and-time-value{text-align:left}
+input[type=checkbox]{
+display:inline-block;
+width:20px;
+min-height:20px;
+vertical-align:middle;
+accent-color:var(--blue);
+}
+button{
+border:0;
+border-radius:12px;
+padding:13px;
+background:var(--blue);
+color:white;
+font-size:15px;
+cursor:pointer;
+}
+.primary{width:100%;margin-top:14px}
+.secondary{background:var(--light);color:var(--blue)}
 .quick{display:flex;gap:8px;margin-top:8px}
-.quick button{flex:1;background:#e4edf8;color:#174b85}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;padding:10px 4px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #ddd}
-nav button{flex:1;background:white;color:#174b85;font-size:12px;padding:8px 2px}
-progress{width:100%;height:18px;accent-color:#174b85}
-.entry{padding:14px 0;border-bottom:1px solid #e2e8f0}
-.entry button{padding:7px 12px;margin:8px 6px 0 0}
-.danger{background:#b91c1c}
-.hidden{display:none}
+.quick button{flex:1;background:var(--light);color:var(--blue)}
+nav{
+position:fixed;
+bottom:0;left:0;right:0;
+z-index:10;
+background:white;
+display:flex;
+padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+border-top:1px solid #dce4ed;
+}
+nav button{
+flex:1;
+min-width:0;
+background:white;
+color:var(--muted);
+font-size:11px;
+padding:8px 2px;
+}
+nav button span{display:block;font-size:21px;margin-bottom:4px}
+nav button.active{background:var(--light);color:var(--blue);font-weight:700}
+progress{
+width:100%;
+height:12px;
+appearance:none;
+border:0;
+border-radius:20px;
+overflow:hidden;
+background:#dce6f2;
+}
+progress::-webkit-progress-bar{background:#dce6f2;border-radius:20px}
+progress::-webkit-progress-value{background:#5b9bd5;border-radius:20px}
+progress::-moz-progress-bar{background:#5b9bd5}
+.entry{padding:15px 0;border-bottom:1px solid #e2e8f0}
+.entry:last-child{border-bottom:0}
+.entry button{padding:8px 14px;margin:8px 6px 0 0}
+.entry p{margin:7px 0}
+.entryhead{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.money{font-size:21px;font-weight:700;white-space:nowrap}
+.danger{background:#fce8e8;color:#b91c1c}
+.hidden{display:none!important}
+.chart{
+display:grid;
+grid-template-columns:repeat(6,minmax(0,1fr));
+gap:6px;
+height:185px;
+margin-top:12px;
+}
+.chartcol{
+display:flex;
+flex-direction:column;
+align-items:center;
+min-width:0;
+}
+.chartvalue{font-size:10px;white-space:nowrap}
+.charttrack{
+height:135px;
+width:100%;
+display:flex;
+align-items:flex-end;
+justify-content:center;
+border-bottom:1px solid #cbd5e1;
+}
+.chartbar{
+width:65%;
+max-width:34px;
+background:#3979b8;
+border-radius:6px 6px 0 0;
+}
+.chartlabel{font-size:11px;margin-top:7px;color:var(--muted)}
+.split{display:flex;justify-content:space-between;gap:8px}
+.note{
+background:var(--light);
+border-radius:12px;
+padding:12px;
+font-size:13px;
+line-height:1.6;
+margin-top:12px;
+}
 </style>
 </head>
 <body>
 <header>
-<h1>🚘 My Swift</h1>
-Suzuki Swift 2020
+<div class="brand">
+<div class="logo">🚘</div>
+<div>
+<h1>My Swift</h1>
+<div style="font-size:13px;opacity:.8">Suzuki Swift 2020 · E20</div>
+</div>
+<div class="version">V1.1</div>
+</div>
 </header>
+
 <main>
 <section id="home">
 <div class="card">
-<label>เลือกเดือน</label>
+<label style="margin-top:0">เลือกเดือน</label>
 <input type="month" id="month" onchange="render()">
-<h2>งบค่าน้ำมัน</h2>
-<h1 id="spent">0 บาท</h1>
+<small id="monthThai"></small>
+</div>
+
+<div class="card hero">
+<small id="budgetLabel">งบค่าน้ำมันคงเหลือ</small>
+<h1 id="remaining">0 บาท</h1>
 <progress id="bar" max="4500" value="0"></progress>
-<p id="remaining"></p>
+<p class="split" style="font-size:13px">
+<span id="spent"></span>
+<span id="budgetTotal"></span>
+</p>
+<small id="percent"></small>
 </div>
+
 <div class="card grid">
-<div class="stat">ระยะทางที่บันทึก<strong id="distance">0</strong>กม.</div>
-<div class="stat">น้ำมันที่เติม<strong id="volume">0</strong>ลิตร</div>
-<div class="stat">อัตราสิ้นเปลือง<strong id="efficiency">—</strong>กม./ลิตร</div>
-<div class="stat">ต้นทุนเฉลี่ย<strong id="perkm">—</strong>บาท/กม.</div>
+<div class="stat">🚘 เลขไมล์ล่าสุด<strong id="latestodo">—</strong>กม.</div>
+<div class="stat">⛽ น้ำมันที่เติม<strong id="volume">0.000</strong>ลิตร</div>
+<div class="stat">📍 ระยะทางที่บันทึก<strong id="distance">0</strong>กม.</div>
+<div class="stat">📋 จำนวนครั้ง<strong id="count">0</strong>ครั้ง</div>
+<div class="stat">📈 อัตราสิ้นเปลือง<strong id="efficiency">—</strong>กม./ลิตร</div>
+<div class="stat">💰 ต้นทุนเฉลี่ย<strong id="perkm">—</strong>บาท/กม.</div>
 <div class="stat">ราคาเฉลี่ย<strong id="avgprice">—</strong>บาท/ลิตร</div>
-<div class="stat">จำนวนครั้ง<strong id="count">0</strong>ครั้ง</div>
+<div class="stat">ค่าน้ำมันที่ใช้ไป<strong id="coststat">0</strong>บาท</div>
 </div>
+
 <div class="card">
-<small>อัตราสิ้นเปลืองคำนวณจากรอบเต็มถังถึงเต็มถังที่สิ้นสุดในเดือนที่เลือก</small>
-<button class="primary" onclick="show('add')">+ บันทึกน้ำมัน</button>
+<h2>ค่าน้ำมันย้อนหลัง 6 เดือน</h2>
+<div id="homeChart" class="chart"></div>
+<small>หน่วย: บาท · ขีด — หมายถึงไม่มีข้อมูล</small>
+</div>
+
+<div class="card">
+<h2>รายการล่าสุด</h2>
+<div id="latest"></div>
+<button class="primary" onclick="newEntry()">+ บันทึกการเติมน้ำมัน</button>
+</div>
+<div class="note">
+อัตราสิ้นเปลืองและต้นทุนต่อกิโลเมตร คำนวณจากรอบเต็มถังถึงเต็มถังที่สิ้นสุดในเดือนที่เลือก
 </div>
 </section>
 
@@ -69,7 +265,9 @@ Suzuki Swift 2020
 <h2 id="formTitle">บันทึกการเติมน้ำมัน</h2>
 <form id="fuelForm">
 <label>วันที่และเวลา</label>
-<input type="datetime-local" id="date" required>
+<input type="datetime-local" id="date" required oninput="datePreview()">
+<small id="dateThai"></small>
+
 <label>ปั๊มน้ำมัน</label>
 <select id="station">
 <option>บางจาก</option>
@@ -78,6 +276,7 @@ Suzuki Swift 2020
 <option>ปตท.</option>
 <option>อื่น ๆ</option>
 </select>
+
 <label>ประเภทน้ำมัน</label>
 <select id="fuel">
 <option>E20</option>
@@ -85,26 +284,35 @@ Suzuki Swift 2020
 <option>แก๊สโซฮอล์ 91</option>
 <option>อื่น ๆ</option>
 </select>
+
 <label>เลขไมล์ปัจจุบัน (กม.)</label>
-<input id="odo" type="number" min="0" step="1" required>
+<input id="odo" type="number" inputmode="numeric" min="0" step="1" required>
 <small id="lastodo"></small>
+
 <label>ราคาน้ำมัน (บาท/ลิตร)</label>
-<input id="price" type="number" min="0.01" step="0.01" required oninput="calc()">
+<input id="price" type="number" inputmode="decimal" min="0.01" step="0.01" required oninput="calc()">
+
 <label>จำนวนเงิน (บาท)</label>
 <div class="quick">
 <button type="button" onclick="quick(300)">300</button>
 <button type="button" onclick="quick(500)">500</button>
 <button type="button" onclick="quick(1000)">1,000</button>
 </div>
-<input id="amount" type="number" min="0.01" step="0.01" value="500" required oninput="calc()">
+<input id="amount" type="number" inputmode="decimal" min="0.01" step="0.01" value="500" required oninput="calc()">
+
 <label>จำนวนลิตรจริง (ถ้ามี)</label>
-<input id="actual" type="number" min="0.001" step="0.001" placeholder="ไม่กรอก = คำนวณจากราคา" oninput="calc()">
+<input id="actual" type="number" inputmode="decimal" min="0.001" step="0.001" placeholder="ไม่กรอก = คำนวณอัตโนมัติ" oninput="calc()">
+
 <label><input id="full" type="checkbox"> เติมเต็มถัง</label>
+
 <div class="stat" style="margin-top:16px">
-ปริมาณน้ำมัน<strong id="liters">0.00 ลิตร</strong>
+ปริมาณน้ำมัน
+<strong id="liters">0.000 ลิตร</strong>
+<small id="literSource"></small>
 </div>
+
 <button class="primary" type="submit">บันทึกข้อมูล</button>
-<button class="primary" type="button" onclick="resetForm();show('home')">ยกเลิก</button>
+<button class="primary secondary" type="button" onclick="resetForm();show('home')">ยกเลิก</button>
 </form>
 </div>
 </section>
@@ -118,7 +326,12 @@ Suzuki Swift 2020
 
 <section id="stats" class="hidden">
 <div class="card">
-<h2>สรุปค่าน้ำมันรายเดือน</h2>
+<h2>กราฟค่าน้ำมันรายเดือน</h2>
+<div id="statsChart" class="chart"></div>
+<small>ย้อนหลัง 6 เดือนจากเดือนที่เลือกในหน้าหลัก</small>
+</div>
+<div class="card">
+<h2>สรุปค่าน้ำมันทุกเดือน</h2>
 <div id="monthly"></div>
 </div>
 <div class="card">
@@ -133,21 +346,29 @@ Suzuki Swift 2020
 <label>งบค่าน้ำมันต่อเดือน</label>
 <input id="budget" type="number" min="1" value="4500">
 <button class="primary" onclick="saveBudget()">บันทึกงบประมาณ</button>
-<button class="primary" onclick="exportCSV()">ส่งออก CSV สำหรับ Excel</button>
+</div>
+<div class="card">
+<h2>จัดการข้อมูล</h2>
+<button class="primary secondary" onclick="exportCSV()">ส่งออก CSV สำหรับ Excel</button>
 <button class="primary" onclick="backup()">สำรองข้อมูล JSON</button>
 <label>กู้คืนข้อมูลจากไฟล์ JSON</label>
-<input type="file" accept=".json" onchange="restore(event)">
-<p><small>ข้อมูลเก็บในเครื่องนี้เท่านั้น ควรสำรองข้อมูลเป็นประจำ</small></p>
+<input type="file" accept=".json,application/json" onchange="restore(event)">
+<div class="note">ข้อมูลเก็บในเครื่องนี้เท่านั้น ควรสำรองไฟล์ไว้ใน iCloud Drive เป็นประจำ</div>
+</div>
+<div class="card">
+<h2>เกี่ยวกับแอป</h2>
+<p>My Swift V1.1</p>
+<small>Suzuki Swift 2020 · Personal Fuel Tracker</small>
 </div>
 </section>
 </main>
 
 <nav>
-<button onclick="show('home')">🏠<br>หน้าหลัก</button>
-<button onclick="show('add')">⛽<br>บันทึก</button>
-<button onclick="show('history')">📋<br>ประวัติ</button>
-<button onclick="show('stats')">📊<br>สถิติ</button>
-<button onclick="show('settings')">⚙️<br>ตั้งค่า</button>
+<button data-page="home" onclick="show('home')"><span>🏠</span>หน้าหลัก</button>
+<button data-page="add" onclick="newEntry()"><span>⛽</span>บันทึก</button>
+<button data-page="history" onclick="show('history')"><span>📋</span>ประวัติ</button>
+<button data-page="stats" onclick="show('stats')"><span>📊</span>สถิติ</button>
+<button data-page="settings" onclick="show('settings')"><span>⚙️</span>ตั้งค่า</button>
 </nav>
 
 <script>
@@ -155,31 +376,82 @@ const $=id=>document.getElementById(id);
 let rows=JSON.parse(localStorage.getItem('swiftRecords')||'[]');
 let budget=Number(localStorage.getItem('swiftBudget'))||4500;
 let editing=null;
-const fmt=(n,d=2)=>Number(n).toLocaleString('th-TH',{minimumFractionDigits:d,maximumFractionDigits:d});
-const sorted=()=>[...rows].sort((a,b)=>a.date.localeCompare(b.date)||a.odo-b.odo);
+
+const fmt=(n,d=2)=>Number(n).toLocaleString('th-TH',{
+minimumFractionDigits:d,
+maximumFractionDigits:d
+});
+
+const sorted=()=>[...rows].sort((a,b)=>
+a.date.localeCompare(b.date)||a.odo-b.odo
+);
+
 function now(){
 let d=new Date();
-return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
+return new Date(d.getTime()-d.getTimezoneOffset()*60000)
+.toISOString().slice(0,16);
 }
+
+function thaiDate(value,withTime=true){
+let d=new Date(value.length===10?value+'T12:00':value);
+if(isNaN(d.getTime()))return value;
+let opt={day:'numeric',month:'short',year:'numeric'};
+if(withTime){opt.hour='2-digit';opt.minute='2-digit'}
+return d.toLocaleString('th-TH-u-ca-buddhist',opt);
+}
+
+function thaiMonth(value,short=false){
+let d=new Date(value+'-01T12:00');
+return d.toLocaleDateString('th-TH-u-ca-buddhist',{
+month:short?'short':'long',year:'numeric'
+});
+}
+
+function datePreview(){
+$('dateThai').textContent=$('date').value?
+thaiDate($('date').value):'';
+}
+
 function save(){
 try{
 localStorage.setItem('swiftRecords',JSON.stringify(rows));
 return true;
-}catch(e){alert('ไม่สามารถบันทึกลงเครื่องได้');return false}
+}catch(e){
+alert('ไม่สามารถบันทึกลงเครื่องได้');
+return false;
 }
+}
+
 function show(page){
-document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.querySelectorAll('main section')
+.forEach(s=>s.classList.add('hidden'));
 $(page).classList.remove('hidden');
+document.querySelectorAll('nav button')
+.forEach(b=>b.classList.toggle('active',b.dataset.page===page));
 render();
 window.scrollTo(0,0);
 }
-function quick(n){$('amount').value=n;calc()}
+
+function newEntry(){
+resetForm();
+show('add');
+}
+
+function quick(n){
+$('amount').value=n;
+calc();
+}
+
 function calc(){
 let p=Number($('price').value);
-let l=Number($('actual').value)||(p>0?Number($('amount').value)/p:0);
-$('liters').textContent=fmt(l)+' ลิตร';
+let actual=Number($('actual').value);
+let l=actual||(p>0?Number($('amount').value)/p:0);
+$('liters').textContent=fmt(l,3)+' ลิตร';
+$('literSource').textContent=actual>0?
+'จำนวนลิตรที่กรอกเอง':'คำนวณจากจำนวนเงิน ÷ ราคาต่อลิตร';
 return l;
 }
+
 function resetForm(){
 editing=null;
 $('fuelForm').reset();
@@ -191,8 +463,10 @@ $('station').value=last.station;
 $('fuel').value=last.fuel;
 }
 $('formTitle').textContent='บันทึกการเติมน้ำมัน';
+datePreview();
 calc();
 }
+
 $('fuelForm').onsubmit=e=>{
 e.preventDefault();
 let r={
@@ -204,136 +478,342 @@ odo:Number($('odo').value),
 price:Number($('price').value),
 amount:Number($('amount').value),
 liters:calc(),
+actualLiters:$('actual').value!==''?
+Number($('actual').value):null,
 full:$('full').checked
 };
-let next=rows.filter(x=>x.id!==editing).concat(r).sort((a,b)=>a.date.localeCompare(b.date)||a.odo-b.odo);
+
+let next=rows.filter(x=>x.id!==editing)
+.concat(r)
+.sort((a,b)=>a.date.localeCompare(b.date)||a.odo-b.odo);
+
 if(next.some((x,i)=>i>0&&x.odo<next[i-1].odo)){
-alert('กรุณาตรวจสอบเลขไมล์และวันที่ เลขไมล์ต้องไม่ลดลง');return;
+alert('กรุณาตรวจสอบเลขไมล์และวันที่ เลขไมล์ต้องไม่ลดลง');
+return;
 }
 let old=rows;
 rows=next;
 if(!save()){rows=old;return}
+$('month').value=r.date.slice(0,7);
 resetForm();
 show('home');
 };
+
 function cycles(){
 let start=null,l=0,c=0,out=[];
 for(let r of sorted()){
 if(start){l+=r.liters;c+=r.amount}
 if(r.full){
 if(start&&r.odo>start.odo&&l>0){
-out.push({date:r.date,km:r.odo-start.odo,liters:l,cost:c});
+out.push({
+date:r.date,
+km:r.odo-start.odo,
+liters:l,
+cost:c
+});
 }
 start=r;l=0;c=0;
 }
 }
 return out;
 }
-function sum(a,k){return a.reduce((s,r)=>s+r[k],0)}
-function render(){
-let all=sorted(),m=$('month').value;
-let a=all.filter(r=>r.date.startsWith(m));
-let cost=sum(a,'amount'),l=sum(a,'liters'),km=0;
-all.forEach((r,i)=>{
-if(i&&r.date.startsWith(m))km+=r.odo-all[i-1].odo;
+
+function sum(a,k){
+return a.reduce((s,r)=>s+r[k],0);
+}
+
+function drawChart(id,m,all){
+let el=$(id);
+el.replaceChildren();
+let [y,mo]=m.split('-').map(Number);
+let data=[];
+for(let i=5;i>=0;i--){
+let d=new Date(y,mo-1-i,1);
+let key=d.getFullYear()+'-'+
+String(d.getMonth()+1).padStart(2,'0');
+let list=all.filter(r=>r.date.startsWith(key));
+data.push({
+key,
+total:sum(list,'amount'),
+has:list.length>0,
+label:d.toLocaleDateString('th-TH',{month:'short'})
 });
+}
+let max=Math.max(budget,...data.map(d=>d.total),1);
+for(let d of data){
+let col=document.createElement('div');
+col.className='chartcol';
+let val=document.createElement('div');
+val.className='chartvalue';
+val.textContent=d.has?fmt(d.total,0):'—';
+let track=document.createElement('div');
+track.className='charttrack';
+let bar=document.createElement('div');
+bar.className='chartbar';
+bar.style.height=(d.total/max*100)+'%';
+bar.title=thaiMonth(d.key)+' '+fmt(d.total)+' บาท';
+track.append(bar);
+let label=document.createElement('div');
+label.className='chartlabel';
+label.textContent=d.label;
+col.append(val,track,label);
+el.append(col);
+}
+}
+
+function makeEntry(r,actions=true){
+let div=document.createElement('div');
+div.className='entry';
+
+let head=document.createElement('div');
+head.className='entryhead';
+
+let title=document.createElement('strong');
+title.textContent=r.station+' · '+r.fuel;
+
+let money=document.createElement('span');
+money.className='money';
+money.textContent='฿'+fmt(r.amount);
+
+head.append(title,money);
+
+let date=document.createElement('small');
+date.textContent=thaiDate(r.date);
+
+let p=document.createElement('p');
+p.textContent=fmt(r.liters,3)+' ลิตร · '+
+fmt(r.price)+' บาท/ลิตร';
+
+let odo=document.createElement('small');
+odo.textContent='เลขไมล์ '+fmt(r.odo,0)+' กม.'+
+(r.full?' · เต็มถัง':'');
+
+div.append(head,date,p,odo);
+
+if(actions){
+let buttons=document.createElement('div');
+let edit=document.createElement('button');
+edit.textContent='แก้ไข';
+edit.onclick=()=>editRow(r);
+
+let del=document.createElement('button');
+del.textContent='ลบ';
+del.className='danger';
+del.onclick=()=>{
+if(confirm('ลบรายการนี้หรือไม่?')){
+let old=rows;
+rows=rows.filter(x=>x.id!==r.id);
+if(!save())rows=old;
+render();
+}
+};
+
+buttons.append(edit,del);
+div.append(buttons);
+}
+return div;
+}
+
+function render(){
+let all=sorted();
+let m=$('month').value||now().slice(0,7);
+let a=all.filter(r=>r.date.startsWith(m));
+let cost=sum(a,'amount');
+let l=sum(a,'liters');
+let km=0;
+
+all.forEach((r,i)=>{
+if(i&&r.date.startsWith(m))
+km+=r.odo-all[i-1].odo;
+});
+
 let c=cycles().filter(r=>r.date.startsWith(m));
 let ck=sum(c,'km'),cl=sum(c,'liters');
-$('spent').textContent=fmt(cost)+' บาท';
+
+$('monthThai').textContent=thaiMonth(m);
+$('budgetLabel').textContent=
+(cost>budget?'ค่าน้ำมันเกินงบ':'งบค่าน้ำมันคงเหลือ')+
+' · '+thaiMonth(m);
+$('remaining').textContent='฿'+fmt(Math.abs(budget-cost));
+$('spent').textContent='ใช้ไป ฿'+fmt(cost);
+$('budgetTotal').textContent='งบ ฿'+fmt(budget,0);
 $('bar').max=budget;
 $('bar').value=cost;
-$('remaining').textContent=(cost>budget?'เกินงบ ':'คงเหลือ ')+fmt(Math.abs(budget-cost))+' บาท จาก '+fmt(budget,0);
+$('percent').textContent='ใช้ไป '+fmt(cost/budget*100,1)+'%';
+
 $('distance').textContent=fmt(km,0);
-$('volume').textContent=fmt(l);
+$('volume').textContent=fmt(l,3);
 $('efficiency').textContent=cl?fmt(ck/cl):'—';
 $('perkm').textContent=ck?fmt(sum(c,'cost')/ck):'—';
 $('avgprice').textContent=l?fmt(cost/l):'—';
 $('count').textContent=a.length;
-$('lastodo').textContent=all.length?'เลขไมล์ล่าสุด '+fmt(all.at(-1).odo,0)+' กม.':'ยังไม่มีเลขไมล์ก่อนหน้า';
+$('coststat').textContent=fmt(cost);
+$('latestodo').textContent=all.length?
+fmt(all.at(-1).odo,0):'—';
+
+$('lastodo').textContent=all.length?
+'เลขไมล์ล่าสุด '+fmt(all.at(-1).odo,0)+' กม.':
+'ยังไม่มีเลขไมล์ก่อนหน้า';
+
+$('latest').replaceChildren();
+if(all.length){
+$('latest').append(makeEntry(all.at(-1),false));
+}else{
+$('latest').textContent='ยังไม่มีข้อมูล';
+}
+
 $('records').replaceChildren();
 for(let r of [...all].reverse()){
-let div=document.createElement('div');
-div.className='entry';
-let t=document.createElement('div');
-t.textContent=r.date.replace('T',' ')+' | '+r.station+' | '+r.fuel;
-let p=document.createElement('p');
-p.textContent=fmt(r.amount)+' บาท • '+fmt(r.liters,3)+' ลิตร • '+fmt(r.price)+' บาท/ลิตร • '+fmt(r.odo,0)+' กม.'+(r.full?' • เต็มถัง':'');
-let edit=document.createElement('button');
-edit.textContent='แก้ไข';
-edit.onclick=()=>editRow(r);
-let del=document.createElement('button');
-del.textContent='ลบ';del.className='danger';
-del.onclick=()=>{
-if(confirm('ลบรายการนี้หรือไม่?')){
-let old=rows;rows=rows.filter(x=>x.id!==r.id);
-if(!save())rows=old;
-render();
-}};
-div.append(t,p,edit,del);
-$('records').append(div);
+$('records').append(makeEntry(r));
 }
 if(!all.length)$('records').textContent='ยังไม่มีข้อมูล';
+
+drawChart('homeChart',m,all);
+drawChart('statsChart',m,all);
+
 $('monthly').replaceChildren();
 let months=[...new Set(all.map(r=>r.date.slice(0,7)))].reverse();
+
 for(let mo of months){
 let total=sum(all.filter(r=>r.date.startsWith(mo)),'amount');
 let p=document.createElement('p');
-p.textContent=mo+' : '+fmt(total)+' บาท';
+p.textContent=thaiMonth(mo)+' : '+fmt(total)+' บาท';
 let bar=document.createElement('progress');
-bar.max=Math.max(budget,total);bar.value=total;
+bar.max=Math.max(budget,total);
+bar.value=total;
 $('monthly').append(p,bar);
 }
 if(!months.length)$('monthly').textContent='ยังไม่มีข้อมูล';
+
 $('stations').replaceChildren();
-for(let s of ['บางจาก','Caltex','PT','ปตท.']){
+for(let s of ['บางจาก','Caltex','PT','ปตท.','อื่น ๆ']){
 let r=all.filter(x=>x.station===s).at(-1);
 let p=document.createElement('p');
-p.textContent=s+' : '+(r?fmt(r.price)+' บาท/ลิตร | '+r.fuel+' | '+r.date.slice(0,10):'ยังไม่มีข้อมูล');
+p.textContent=s+' : '+(r?
+fmt(r.price)+' บาท/ลิตร | '+r.fuel+' | '+
+thaiDate(r.date,false):'ยังไม่มีข้อมูล');
 $('stations').append(p);
 }
 }
+
 function editRow(r){
 editing=r.id;
-for(let k of ['date','station','fuel','odo','price','amount'])$(k).value=r[k];
-$('actual').value=r.liters;
+for(let k of ['date','station','fuel','odo','price','amount']){
+$(k).value=r[k];
+}
+
+if(Object.prototype.hasOwnProperty.call(r,'actualLiters')){
+$('actual').value=r.actualLiters===null?
+'':Number(r.actualLiters).toFixed(3);
+}else{
+let calculated=r.amount/r.price;
+$('actual').value=Math.abs(r.liters-calculated)<0.0000001?
+'':Number(r.liters).toFixed(3);
+}
+
 $('full').checked=r.full;
 $('formTitle').textContent='แก้ไขรายการ';
-calc();show('add');
+datePreview();
+calc();
+show('add');
 }
+
 function saveBudget(){
 let n=Number($('budget').value);
-if(!Number.isFinite(n)||n<=0)return alert('กรุณากรอกงบที่ถูกต้อง');
-try{localStorage.setItem('swiftBudget',n);budget=n;render();alert('บันทึกแล้ว')}
-catch(e){alert('บันทึกไม่สำเร็จ')}
+if(!Number.isFinite(n)||n<=0)
+return alert('กรุณากรอกงบที่ถูกต้อง');
+
+try{
+localStorage.setItem('swiftBudget',n);
+budget=n;
+render();
+alert('บันทึกแล้ว');
+}catch(e){
+alert('บันทึกไม่สำเร็จ');
 }
+}
+
 function download(name,data,type){
 let url=URL.createObjectURL(new Blob([data],{type}));
 let a=document.createElement('a');
-a.href=url;a.download=name;a.click();
-setTimeout(()=>URL.revokeObjectURL(url),1000);
+a.href=url;
+a.download=name;
+document.body.append(a);
+a.click();
+a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
+
 function exportCSV(){
-let data=[['วันที่','ปั๊ม','น้ำมัน','เลขไมล์','ราคาต่อลิตร','จำนวนเงิน','ลิตร','เต็มถัง'],...sorted().map(r=>[r.date,r.station,r.fuel,r.odo,r.price,r.amount,r.liters,r.full?'ใช่':'ไม่'])];
-download('my-swift.csv','\uFEFF'+data.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8');
+let data=[
+['วันที่','ปั๊ม','น้ำมัน','เลขไมล์','ราคาต่อลิตร','จำนวนเงิน','ลิตร','เต็มถัง'],
+...sorted().map(r=>[
+r.date,r.station,r.fuel,r.odo,r.price,r.amount,
+Number(r.liters).toFixed(3),r.full?'ใช่':'ไม่'
+])
+];
+download(
+'my-swift.csv',
+'\uFEFF'+data.map(r=>r.map(v=>
+'"'+String(v).replaceAll('"','""')+'"'
+).join(',')).join('\n'),
+'text/csv;charset=utf-8'
+);
 }
+
 function backup(){
-download('my-swift-backup.json',JSON.stringify({rows,budget}),'application/json');
+download(
+'my-swift-backup-'+now().slice(0,10)+'.json',
+JSON.stringify({rows,budget}),
+'application/json'
+);
 }
+
 async function restore(e){
 try{
-let d=JSON.parse(await e.target.files[0].text());
-if(!Array.isArray(d.rows)||!Number.isFinite(d.budget)||d.budget<=0||!d.rows.every(r=>typeof r.id==='string'&&typeof r.date==='string'&&typeof r.station==='string'&&typeof r.fuel==='string'&&typeof r.full==='boolean'&&['odo','price','amount','liters'].every(k=>Number.isFinite(r[k])&&r[k]>=0)))throw Error();
-if(!confirm('แทนที่ข้อมูลเดิมทั้งหมดด้วยไฟล์สำรองหรือไม่?'))return;
+let file=e.target.files[0];
+if(!file)return;
+let d=JSON.parse(await file.text());
+
+if(!Array.isArray(d.rows)||
+!Number.isFinite(d.budget)||d.budget<=0||
+!d.rows.every(r=>
+typeof r.id==='string'&&
+typeof r.date==='string'&&
+!isNaN(new Date(r.date).getTime())&&
+typeof r.station==='string'&&
+typeof r.fuel==='string'&&
+typeof r.full==='boolean'&&
+['odo','price','amount','liters'].every(k=>
+Number.isFinite(r[k])&&r[k]>=0
+)&&r.price>0&&r.amount>0&&r.liters>0
+))throw Error();
+
+if(new Set(d.rows.map(r=>r.id)).size!==d.rows.length)
+throw Error();
+
+if(!confirm('แทนที่ข้อมูลเดิมทั้งหมดด้วยไฟล์สำรองหรือไม่?'))
+return;
+
 localStorage.setItem('swiftRecords',JSON.stringify(d.rows));
 localStorage.setItem('swiftBudget',d.budget);
-rows=d.rows;budget=d.budget;$('budget').value=budget;
-resetForm();render();alert('กู้คืนข้อมูลแล้ว');
-}catch(err){alert('ไม่สามารถกู้คืนไฟล์นี้ได้')}
-}
-$('month').value=now().slice(0,7);
+rows=d.rows;
+budget=d.budget;
 $('budget').value=budget;
 resetForm();
 render();
+alert('กู้คืนข้อมูลแล้ว');
+}catch(err){
+alert('ไม่สามารถกู้คืนไฟล์นี้ได้');
+}finally{
+e.target.value='';
+}
+}
+
+$('month').value=now().slice(0,7);
+$('budget').value=budget;
+resetForm();
+show('home');
 </script>
 </body>
 </html>
