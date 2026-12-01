@@ -11,6 +11,22 @@
 <link rel="apple-touch-icon" href="./icon.png">
 <title>My Swift</title>
 <style>
+  #monthThai, #dateThai {
+  display: none !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top);
+  background: #f1f5f9;
+  z-index: 9999;
+  pointer-events: none;
+}
+
 :root{
 --blue:#153b65;
 --light:#edf3fa;
