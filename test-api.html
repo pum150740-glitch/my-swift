@@ -40,7 +40,9 @@ pre {
 
 <label>API URL</label>
 <input id="url" placeholder="URL ที่ลงท้ายด้วย /exec">
-
+<label>API Key</label>
+<input id="key" type="password" autocomplete="off"
+placeholder="กรอก API Key">
 <button onclick="testAPI()">
 ทดสอบการเชื่อมต่อ
 </button>
@@ -65,7 +67,10 @@ async function testAPI() {
       headers: {
         "Content-Type": "text/plain"
       },
-      body: JSON.stringify({})
+      body: JSON.stringify({
+  action: "read",
+  apiKey: document.getElementById("key").value
+})
     });
 
     result.textContent = await response.text();
